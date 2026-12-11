@@ -4638,6 +4638,9 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
 .demo-action-menu .btn { justify-content: flex-start; width: 100%; min-height: 38px; margin: 0; text-align: left; }
 .demo-legacy-table th:last-child, .demo-legacy-table td:last-child { position: sticky; right: 0; z-index: 2; min-width: 100px; background: #fffefa; box-shadow: -4px 0 10px rgba(12, 42, 30, .07); }
 .demo-legacy-table th:last-child { z-index: 3; }
-[data-action="copy"].btn { display: inline-flex; flex: 0 0 auto; justify-self: start; align-items: center; justify-content: center; width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; font-size: 0; }
-[data-action="copy"].btn::before { width: 17px; height: 17px; margin: 0; }
-.company-copy-cell > [data-action="copy"] { justify-self: start; }
+[data-action="copy"].btn { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 32px; min-width: 32px; height: 32px; min-height: 32px; padding: 0; font-size: 0; }
+[data-action="copy"].btn::before { width: 14px; height: 14px; margin: 0; }
+.demo-ag-grid .company-copy-cell, .demo-ag-grid .contact-copy-cell, .demo-legacy-table .company-copy-cell, .demo-legacy-table .contact-copy-cell { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+.demo-ag-grid .ag-cell:has(.ag-grid-multi-cell) > span { display: block; width: 100%; min-width: 0; }
+.demo-ag-grid .company-copy-cell a, .demo-ag-grid .contact-copy-cell .cell-main, .demo-legacy-table .company-copy-cell a, .demo-legacy-table .contact-copy-cell .cell-main { min-width: 0; max-width: none; }
+.demo-ag-grid .company-copy-cell > [data-action="copy"], .demo-legacy-table .company-copy-cell > [data-action="copy"], .demo-ag-grid .cell-actions, .demo-legacy-table .cell-actions { justify-self: end; }
