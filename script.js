@@ -5,7 +5,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.9.1';
+  const APP_VERSION = '1.10.0';
   const APP_CONFIG = {
     SUPABASE_URL: 'https://hacmassihdqlgkmwoivs.supabase.co',
     SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhY21hc3NpaGRxbGdrbXdvaXZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxMjk1ODgsImV4cCI6MjA5NDcwNTU4OH0.TgkJCHaRndMDZY2SANXCjFLdMkHUd_bxJOb0K9Znpa8',
@@ -1774,6 +1774,10 @@
       ${renderTopbar('แดชบอร์ด', '', `
         <a class="btn primary" href="#demos/new">+ สร้างเดโม</a>
       `)}
+      <section class="festive-welcome" aria-label="ภาพรวมงานเดโม">
+        <div><span class="festive-kicker">CUSTOMER SUPPORT WORKSPACE</span><h2>ติดตามทุกเดโมได้ในที่เดียว</h2><p>เริ่มจากงานที่ต้องดูแลวันนี้ แล้วติดตามความคืบหน้าของลูกค้าได้อย่างต่อเนื่อง</p></div>
+        <div class="festive-ornaments" aria-hidden="true"><span>✦</span><span>✧</span><span>❄</span></div>
+      </section>
       <section class="card dashboard-control-card">
         <div class="filters compact dashboard-controls">
           <div class="field">
