@@ -4664,9 +4664,15 @@ button, input, select, textarea { font-family: inherit; }
 .demo-ag-grid .company-copy-cell a, .demo-legacy-table .company-copy-cell a { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
 .demo-legacy-table th:first-child, .demo-legacy-table td:first-child { position: sticky; left: 0; z-index: 2; min-width: 150px; max-width: 280px; background: #fffefa; box-shadow: 4px 0 10px rgba(12, 42, 30, .07); }
 .demo-legacy-table th:first-child { z-index: 3; }
+.app-main .muted, .app-main .page-title p, .app-main .timeline-date, .app-main .kv dt, .modal .muted { color: #4b6258; }
+.modal-backdrop { z-index: 100; }
+.toast-root { z-index: 110; }
 @media (max-width: 760px) {
   :root { --type-page: 22px; --type-section: 17px; }
   .input, .select, .textarea { font-size: 16px; }
   .demo-ag-grid .ag-cell[col-id="companyName"] { padding-inline: 6px; }
   .demo-ag-grid .ag-header-cell[col-id="actions"] { padding-inline: 5px; }
+  .app-main .small-text, .app-main .kv dt, .modal .small-text { font-size: 13px; line-height: 1.5; }
+  .demo-legacy-table th:first-child, .demo-legacy-table td:first-child { min-width: 130px; max-width: 150px; }
+  .demo-legacy-table th:last-child, .demo-legacy-table td:last-child { min-width: 64px; }
 }

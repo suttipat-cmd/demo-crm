@@ -2189,7 +2189,7 @@
     const width = grid.clientWidth;
     if (!width) return;
     const actionWidth = width < 500 ? 64 : 100;
-    const companyWidth = Math.min(280, Math.max(100, width - actionWidth - 54));
+    const companyWidth = width < 500 ? Math.max(100, Math.floor(width * 0.46)) : Math.min(280, width - actionWidth - 54);
     const state = api.getColumnState();
     const company = state.find((column) => column.colId === 'companyName');
     const actions = state.find((column) => column.colId === 'actions');
