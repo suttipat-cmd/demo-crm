@@ -312,6 +312,7 @@
 
   function setupGlobalEvents() {
     document.addEventListener('submit', handleSubmit);
+    setupDemoActionMenus();
     document.addEventListener('click', handleClick);
     document.addEventListener('change', handleChange);
     document.addEventListener('input', handleInput);
@@ -1214,7 +1215,7 @@
       '#reports': '▧',
       '#admin': '⚙'
     };
-    return `<a href="${hash}" class="top-nav-link ${active ? 'active' : ''}" title="${escapeAttr(label)}"><span>${escapeHTML(icons[hash] || '')}</span>${escapeHTML(label)}</a>`;
+    return `<a href="${hash}" class="top-nav-link ${active ? 'active' : ''}" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}"><span>${escapeHTML(icons[hash] || '')}</span><span class="top-nav-label">${escapeHTML(label)}</span></a>`;
   }
 
   function mobileNavLink(hash, icon, label, route) {
@@ -2173,7 +2174,7 @@
     State.demoGridApi = window.agGrid.createGrid(gridEl, gridOptions);
     if (State.demoGridColumnState?.length && State.demoGridApi.applyColumnState) {
       State.demoGridApi.applyColumnState({ state: State.demoGridColumnState.map((column) => (
-        column.colId === 'companyName' || column.colId === 'actions' ? { ...column, pinned: null } : column
+        column.colId === 'actions' ? { ...column, pinned: 'right', width: 100 } : column.colId === 'companyName' ? { ...column, pinned: null } : column
       )), applyOrder: true });
     }
     if (State.demoGridFilterModel && State.demoGridApi.setFilterModel) {
@@ -2322,10 +2323,16 @@
       {
         headerName: 'จัดการ',
         field: 'actions',
+        pinned: 'right',
+        lockPinned: true,
+        lockPosition: 'right',
+        suppressMovable: true,
         sortable: false,
         filter: false,
         resizable: false,
-        minWidth: 460,
+        minWidth: 100,
+        width: 100,
+        maxWidth: 100,
         cellRenderer: (params) => renderGridActionCell(params.data?.sourceRow)
       }
     ];
@@ -2380,22 +2387,96 @@
     const canClose = canCloseDemoRound(row);
 
     return `
-      <div class="actions ag-grid-actions">
+      <div class="demo-action-trigger-wrap"><button class="demo-action-trigger" type="button" aria-label="คำสั่งสำหรับ ${escapeAttr(row.company.company_name)}" aria-haspopup="true" aria-expanded="false">⋯</button><template class="demo-action-template">
         <a class="btn small ghost" href="#demos/${escapeAttr(row.round.id)}">ดู</a>
         <a class="btn small secondary" href="#demos/edit/${escapeAttr(row.round.id)}">แก้ไข</a>
         <a class="btn small success" href="#demos/new/renew/${escapeAttr(row.round.id)}">ต่ออายุ</a>
         ${canClose ? `<button class="btn small warning" type="button" data-action="demo-close" data-id="${escapeAttr(row.round.id)}">ปิด</button>` : ''}
         ${canShowFirstEmailAction(row) ? `<button class="btn small ghost" type="button" data-action="email-preview" data-id="${escapeAttr(row.round.id)}">อีเมล</button>` : ''}
         ${canDelete ? `<button class="btn small danger" type="button" data-action="demo-delete" data-id="${escapeAttr(row.round.id)}">ลบ</button>` : ''}
-      </div>
+      </template></div>
     `;
+  }
+
+  function setupDemoActionMenus() {
+    let activeTrigger = null;
+    let menu = null;
+    let closeTimer = null;
+    const cancelClose = () => window.clearTimeout(closeTimer);
+    const close = () => {
+      cancelClose();
+      if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+      menu?.remove();
+      menu = null;
+      activeTrigger = null;
+    };
+    const scheduleClose = () => { cancelClose(); closeTimer = window.setTimeout(() => { if (!menu?.contains(document.activeElement)) close(); }, 250); };
+    const open = (trigger) => {
+      cancelClose();
+      if (trigger === activeTrigger && menu) return;
+      close();
+      const template = trigger.parentElement.querySelector('.demo-action-template');
+      if (!template) return;
+      menu = document.createElement('div');
+      menu.className = 'demo-action-menu';
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', trigger.getAttribute('aria-label'));
+      menu.appendChild(template.content.cloneNode(true));
+      menu.querySelectorAll('a, button').forEach((item) => item.setAttribute('role', 'menuitem'));
+      document.body.appendChild(menu);
+      activeTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      const rect = trigger.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const left = Math.max(8, Math.min(window.innerWidth - menuRect.width - 8, rect.right - menuRect.width));
+      const below = rect.bottom + 4;
+      const top = below + menuRect.height <= window.innerHeight - 8 ? below : Math.max(8, rect.top - menuRect.height - 4);
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
+    };
+    document.addEventListener('pointerover', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const trigger = event.target.closest('.demo-action-trigger');
+      if (trigger) open(trigger);
+      else if (menu?.contains(event.target)) cancelClose();
+    });
+    document.addEventListener('pointerout', (event) => {
+      if (event.pointerType !== 'mouse' || !activeTrigger) return;
+      if ((activeTrigger.contains(event.target) || menu?.contains(event.target)) && !activeTrigger.contains(event.relatedTarget) && !menu?.contains(event.relatedTarget)) scheduleClose();
+    });
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('.demo-action-trigger');
+      if (trigger) { open(trigger); if (event.detail === 0) menu?.querySelector('[role="menuitem"]')?.focus(); return; }
+      if (menu && (!menu.contains(event.target) || event.target.closest('a, button'))) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      const trigger = event.target.closest('.demo-action-trigger');
+      if (trigger && ['Enter', ' ', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        open(trigger);
+        menu?.querySelector('[role="menuitem"]')?.focus({ preventScroll: true });
+        return;
+      }
+      if (!menu) return;
+      if (event.key === 'Escape') { const trigger = activeTrigger; close(); trigger?.focus(); event.stopPropagation(); return; }
+      if (!menu.contains(event.target) || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+      const index = items.indexOf(document.activeElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      event.preventDefault();
+      event.stopPropagation();
+      items[next]?.focus();
+    }, true);
+    document.addEventListener('scroll', (event) => { if (menu && !menu.contains(event.target)) close(); }, true);
+    window.addEventListener('resize', close);
   }
 
   function renderLegacyDemoTable(rows) {
     if (!rows.length) return '<div class="empty">ไม่พบรายการเดโม</div>';
 
     return `
-      <div class="table-wrap">
+      <div class="table-wrap demo-legacy-table">
         <table>
           <thead>
             <tr>
@@ -2417,8 +2498,6 @@
           </thead>
           <tbody>
             ${rows.map((row) => {
-              const canDelete = canHardDelete(row);
-              const canClose = canCloseDemoRound(row);
               return `
                 <tr>
                   <td>
@@ -2447,14 +2526,7 @@
                   <td>${escapeHTML(row.latestLog?.message || '-')}</td>
                   <td>${formatDateTime(row.round.updated_at)}</td>
                   <td>
-                    <div class="actions">
-                      <a class="btn small ghost" href="#demos/${escapeAttr(row.round.id)}">ดู</a>
-                      <a class="btn small secondary" href="#demos/edit/${escapeAttr(row.round.id)}">แก้ไข</a>
-                      <a class="btn small success" href="#demos/new/renew/${escapeAttr(row.round.id)}">ต่ออายุ</a>
-                      ${canClose ? `<button class="btn small warning" type="button" data-action="demo-close" data-id="${escapeAttr(row.round.id)}">ปิด</button>` : ''}
-                      ${canShowFirstEmailAction(row) ? `<button class="btn small ghost" type="button" data-action="email-preview" data-id="${escapeAttr(row.round.id)}">อีเมล</button>` : ''}
-                      ${canDelete ? `<button class="btn small danger" type="button" data-action="demo-delete" data-id="${escapeAttr(row.round.id)}">ลบ</button>` : ''}
-                    </div>
+                    ${renderGridActionCell(row)}
                   </td>
                 </tr>
               `;

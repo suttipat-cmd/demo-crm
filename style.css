@@ -1572,7 +1572,7 @@ body {
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
 }
 
-.top-nav-link span {
+.top-nav-link > span:first-child {
   width: 22px;
   height: 22px;
   display: grid;
@@ -4405,9 +4405,9 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
 .brand-stack span { color: #c2dacf; }
 .brand-logo { filter: none; }
 .top-nav-link { color: #e0ece5; border-color: transparent; }
-.top-nav-link span { background: rgba(255,255,255,.10); color: #f6d994; }
+.top-nav-link > span:first-child { background: rgba(255,255,255,.10); color: #f6d994; }
 .top-nav-link:hover, .top-nav-link.active { color: #fff; background: rgba(255,255,255,.13); border-color: rgba(247,219,163,.35); box-shadow: inset 0 -3px #e8c479; }
-.top-nav-link.active span { color: #f4d999; background: rgba(255,255,255,.12); }
+.top-nav-link.active > span:first-child { color: #f4d999; background: rgba(255,255,255,.12); }
 .profile-chip, .icon-button { background: #fffefa; border-color: #d8e4db; }
 .app-main { max-width: 1600px; margin: 0 auto; padding-top: 28px; }
 .topbar { align-items: center; margin-bottom: 22px; }
@@ -4506,8 +4506,8 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
 @media print { .festive-welcome { display: none; } }
 
 /* Christmas artwork is decorative; controls retain their text and semantics. */
-.top-nav-link span, .mobile-nav-link span { font-size: 0; }
-.top-nav-link span::before, .mobile-nav-link span::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; mask: var(--nav-icon) center / contain no-repeat; -webkit-mask: var(--nav-icon) center / contain no-repeat; }
+.top-nav-link > span:first-child, .mobile-nav-link span { font-size: 0; }
+.top-nav-link > span:first-child::before, .mobile-nav-link span::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; mask: var(--nav-icon) center / contain no-repeat; -webkit-mask: var(--nav-icon) center / contain no-repeat; }
 .top-nav-link[href="#dashboard"], .mobile-nav-link[href="#dashboard"] { --nav-icon: url('./assets/christmas-assets/icons/nav-dashboard.svg'); }
 .top-nav-link[href="#demos"], .mobile-nav-link[href="#demos"] { --nav-icon: url('./assets/christmas-assets/icons/nav-demos.svg'); }
 .top-nav-link[href="#demos/new"], .mobile-nav-link[href="#demos/new"] { --nav-icon: url('./assets/christmas-assets/icons/nav-create.svg'); }
@@ -4609,3 +4609,22 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
   .christmas-announcement-copy h2 { font-size: 20px; }
   .modal.christmas-announcement-modal { max-height: min(90dvh, calc(100dvh - 32px)); overflow: auto; }
 }
+
+/* Compact navigation and a pinned, accessible row action menu. */
+@media (min-width: 1181px) {
+  .app-layout { grid-template-columns: 76px minmax(0, 1fr); }
+  .app-header { padding: 20px 10px; align-items: center; }
+  .header-brand { padding: 0 0 18px; justify-content: center; width: 100%; }
+  .header-brand .brand-stack, .top-nav-label, .header-tools .profile-text { display: none; }
+  .top-nav { width: 100%; align-items: center; }
+  .top-nav-link { width: 52px; justify-content: center; padding: 0; }
+  .header-tools { flex-direction: column; width: 100%; }
+  .header-tools .profile-chip { flex: none; padding: 4px; }
+}
+.demo-action-trigger-wrap { display: flex; justify-content: center; width: 100%; }
+.demo-action-trigger { min-width: 42px; min-height: 42px; border: 1px solid #cfddd3; border-radius: 10px; background: #fffefa; color: #174f3d; font-size: 24px; line-height: 1; cursor: pointer; }
+.demo-action-trigger:hover, .demo-action-trigger[aria-expanded="true"] { background: #e8f3ec; border-color: #83b39c; }
+.demo-action-menu { position: fixed; z-index: 90; display: grid; gap: 3px; width: 160px; max-height: calc(100dvh - 16px); overflow-y: auto; padding: 6px; border: 1px solid #d4e2d7; border-radius: 12px; background: #fffefa; box-shadow: 0 12px 35px rgba(12, 42, 30, .24); }
+.demo-action-menu .btn { justify-content: flex-start; width: 100%; min-height: 38px; margin: 0; text-align: left; }
+.demo-legacy-table th:last-child, .demo-legacy-table td:last-child { position: sticky; right: 0; z-index: 2; min-width: 100px; background: #fffefa; box-shadow: -4px 0 10px rgba(12, 42, 30, .07); }
+.demo-legacy-table th:last-child { z-index: 3; }
