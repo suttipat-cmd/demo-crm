@@ -4613,13 +4613,22 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
 /* Compact navigation and a pinned, accessible row action menu. */
 @media (min-width: 1181px) {
   .app-layout { grid-template-columns: 76px minmax(0, 1fr); }
-  .app-header { padding: 20px 10px; align-items: center; }
+  .app-header { width: 76px; box-sizing: border-box; padding: 20px 10px; align-items: center; transition: width .22s ease, box-shadow .22s ease; }
   .header-brand { padding: 0 0 18px; justify-content: center; width: 100%; }
-  .header-brand .brand-stack, .top-nav-label, .header-tools .profile-text { display: none; }
+  .header-brand .brand-stack, .header-tools .profile-text { display: none; }
   .top-nav { width: 100%; align-items: center; }
-  .top-nav-link { width: 52px; justify-content: center; padding: 0; }
+  .top-nav-link { box-sizing: border-box; width: 52px; justify-content: flex-start; gap: 0; padding: 0 14px; transition: width .22s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .top-nav-link > span:first-child { flex: 0 0 22px; }
+  .top-nav-label { display: block; width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: opacity .15s ease; }
+  .app-header:is(:hover, :has(:focus-visible)) { width: 236px; box-shadow: 12px 0 30px rgba(12, 50, 37, .22); }
+  .app-header:is(:hover, :has(:focus-visible)) .top-nav { align-items: stretch; }
+  .app-header:is(:hover, :has(:focus-visible)) .top-nav-link { width: 100%; gap: 8px; }
+  .app-header:is(:hover, :has(:focus-visible)) .top-nav-label { width: auto; opacity: 1; transition-delay: .06s; }
   .header-tools { flex-direction: column; width: 100%; }
   .header-tools .profile-chip { flex: none; padding: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header, .top-nav-link, .top-nav-label { transition: none; }
 }
 .demo-action-trigger-wrap { display: flex; justify-content: center; width: 100%; }
 .demo-action-trigger { min-width: 42px; min-height: 42px; border: 1px solid #cfddd3; border-radius: 10px; background: #fffefa; color: #174f3d; font-size: 24px; line-height: 1; cursor: pointer; }
