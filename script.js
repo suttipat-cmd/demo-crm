@@ -2174,12 +2174,27 @@
     State.demoGridApi = window.agGrid.createGrid(gridEl, gridOptions);
     if (State.demoGridColumnState?.length && State.demoGridApi.applyColumnState) {
       State.demoGridApi.applyColumnState({ state: State.demoGridColumnState.map((column) => (
-        column.colId === 'actions' ? { ...column, pinned: 'right', width: 100 } : column.colId === 'companyName' ? { ...column, pinned: null } : column
+        column.colId === 'actions' ? { ...column, pinned: 'right' } : column.colId === 'companyName' ? { ...column, pinned: 'left' } : column
       )), applyOrder: true });
     }
     if (State.demoGridFilterModel && State.demoGridApi.setFilterModel) {
       State.demoGridApi.setFilterModel(State.demoGridFilterModel);
     }
+    sizeDemoPinnedColumns(State.demoGridApi);
+  }
+
+  function sizeDemoPinnedColumns(api) {
+    const grid = $('#demo-ag-grid');
+    if (!grid || !api?.getColumnState || !api.applyColumnState) return;
+    const width = grid.clientWidth;
+    if (!width) return;
+    const actionWidth = width < 500 ? 64 : 100;
+    const companyWidth = Math.min(280, Math.max(100, width - actionWidth - 54));
+    const state = api.getColumnState();
+    const company = state.find((column) => column.colId === 'companyName');
+    const actions = state.find((column) => column.colId === 'actions');
+    if (company?.width === companyWidth && company.pinned === 'left' && actions?.width === actionWidth && actions.pinned === 'right') return;
+    api.applyColumnState({ state: [{ colId: 'companyName', pinned: 'left', width: companyWidth }, { colId: 'actions', pinned: 'right', width: actionWidth }] });
   }
 
   function destroyDemoGrid() {
@@ -2217,6 +2232,7 @@
       domLayout: 'normal',
       animateRows: false,
       rowHeight: 52,
+      onGridSizeChanged: (params) => sizeDemoPinnedColumns(params.api),
       headerHeight: 46,
       suppressCellFocus: false,
       suppressDragLeaveHidesColumns: true,
@@ -2232,7 +2248,13 @@
       {
         headerName: 'ชื่อบริษัท',
         field: 'companyName',
-        minWidth: 240,
+        pinned: 'left',
+        lockPinned: true,
+        lockPosition: 'left',
+        suppressMovable: true,
+        minWidth: 100,
+        width: 150,
+        autoHeight: true,
         filter: 'agTextColumnFilter',
         cellRenderer: (params) => renderGridCompanyCell(params.data)
       },
@@ -2330,8 +2352,8 @@
         sortable: false,
         filter: false,
         resizable: false,
-        minWidth: 100,
-        width: 100,
+        minWidth: 64,
+        width: 64,
         maxWidth: 100,
         cellRenderer: (params) => renderGridActionCell(params.data?.sourceRow)
       }
