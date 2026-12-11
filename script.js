@@ -2364,7 +2364,7 @@
     return `
       <div class="company-copy-cell ag-grid-multi-cell">
         <a href="#demos/${escapeAttr(data.roundId)}"><strong>${escapeHTML(data.companyName)}</strong></a>
-        <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(data.companyName)}" aria-label="คัดลอกชื่อบริษัท ${escapeAttr(data.companyName)}">คัดลอกชื่อบริษัท</button>
+        <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(data.companyName)}" title="คัดลอกชื่อบริษัท" aria-label="คัดลอกชื่อบริษัท ${escapeAttr(data.companyName)}">คัดลอกชื่อบริษัท</button>
       </div>
     `;
   }
@@ -2375,7 +2375,7 @@
       <div class="contact-copy-cell ag-grid-multi-cell">
         <span class="cell-main">${escapeHTML(data.contactEmailsText)}</span>
         <div class="cell-actions">
-          <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(data.contactEmailsCopy)}" ${data.contactEmailsCopy ? '' : 'disabled'}>คัดลอกอีเมล</button>
+          <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(data.contactEmailsCopy)}" title="คัดลอกอีเมล" aria-label="คัดลอกอีเมล" ${data.contactEmailsCopy ? '' : 'disabled'}>คัดลอกอีเมล</button>
         </div>
       </div>
     `;
@@ -2503,7 +2503,7 @@
                   <td>
                     <div class="company-copy-cell">
                       <a href="#demos/${escapeAttr(row.round.id)}"><strong>${escapeHTML(row.company.company_name)}</strong></a>
-                      <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(row.company.company_name)}" aria-label="คัดลอกชื่อบริษัท ${escapeAttr(row.company.company_name)}">คัดลอกชื่อบริษัท</button>
+                      <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(row.company.company_name)}" title="คัดลอกชื่อบริษัท" aria-label="คัดลอกชื่อบริษัท ${escapeAttr(row.company.company_name)}">คัดลอกชื่อบริษัท</button>
                     </div>
                   </td>
                   <td>${escapeHTML(row.company.contact_name || '-')}</td>
@@ -2511,7 +2511,7 @@
                     <div class="contact-copy-cell">
                       <span class="cell-main">${escapeHTML((row.company.contact_emails || []).join(', ') || '-')}</span>
                       <div class="cell-actions">
-                        <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(contactEmailsCopyText(row))}">คัดลอกอีเมล</button>
+                        <button class="btn tiny ghost" type="button" data-action="copy" data-copy="${escapeAttr(contactEmailsCopyText(row))}" title="คัดลอกอีเมล" aria-label="คัดลอกอีเมล">คัดลอกอีเมล</button>
                       </div>
                     </div>
                   </td>
@@ -2937,8 +2937,8 @@
             <div class="actions account-actions">
               <span class="password-mask" data-password="${escapeAttr(account.password)}">••••••••</span>
               <button class="btn small ghost" data-action="password-toggle">ดู/ซ่อน</button>
-              <button class="btn small ghost" data-action="copy" data-copy="${escapeAttr(account.login_email)}">คัดลอกอีเมล</button>
-              <button class="btn small ghost" data-action="copy" data-copy="${escapeAttr(account.password)}">คัดลอกรหัสผ่าน</button>
+              <button class="btn small ghost" data-action="copy" data-copy="${escapeAttr(account.login_email)}" title="คัดลอกอีเมล" aria-label="คัดลอกอีเมล">คัดลอกอีเมล</button>
+              <button class="btn small ghost" data-action="copy" data-copy="${escapeAttr(account.password)}" title="คัดลอกรหัสผ่าน" aria-label="คัดลอกรหัสผ่าน">คัดลอกรหัสผ่าน</button>
             </div>
             ${account.note ? `<p class="muted">${escapeHTML(account.note)}</p>` : ''}
           </div>
