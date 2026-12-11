@@ -48,6 +48,7 @@
     loading: false,
     loadingMessage: '',
     dataLoaded: false,
+    pendingChristmasAnnouncement: false,
     loadSeq: 0,
     lastForegroundRefreshAt: 0,
     sidebarCollapsed: localStorage.getItem('demo-crm:sidebar-collapsed') === 'true',
@@ -223,6 +224,7 @@
         State.loading = false;
         State.loadingMessage = '';
         render();
+        showPendingChristmasAnnouncement();
       }
     }
   }
@@ -792,9 +794,30 @@
       return;
     }
 
-    const { error } = await State.sb.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+    State.pendingChristmasAnnouncement = true;
+    try {
+      const { error } = await State.sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    } catch (error) {
+      State.pendingChristmasAnnouncement = false;
+      throw error;
+    }
     location.hash = '#dashboard';
+    showPendingChristmasAnnouncement();
+  }
+
+  function showPendingChristmasAnnouncement() {
+    if (!State.pendingChristmasAnnouncement || State.loading || !State.session || !State.profile) return;
+    State.pendingChristmasAnnouncement = false;
+    // Midnight at the start of 26 December 2026 in Bangkok (UTC+7).
+    if (Date.now() >= Date.parse('2026-12-25T17:00:00Z')) return;
+    showModal(`
+      <header class="christmas-announcement-header"><strong>สุขสันต์วันคริสต์มาส</strong><button type="button" class="christmas-announcement-close" data-action="modal-close" aria-label="ปิดประกาศ">×</button></header>
+      <main class="christmas-announcement">
+        <div class="christmas-announcement-art" role="img" aria-label="ภาพโต๊ะทำงานและของขวัญในบรรยากาศคริสต์มาส"></div>
+        <div class="christmas-announcement-copy"><span class="christmas-announcement-eyebrow">MERRY CHRISTMAS</span><h2>ส่งความสุขในเทศกาลคริสต์มาส</h2><p>ยินดีต้อนรับสู่ DEMO CRM ในบรรยากาศคริสต์มาส ขอให้ทุกวันของคุณเต็มไปด้วยความสุขและรอยยิ้ม</p><button type="button" class="btn primary" data-action="modal-close">เริ่มใช้งาน</button></div>
+      </main>`);
+    $('#modal-root .modal')?.classList.add('christmas-announcement-modal');
   }
 
   async function loadProfile(seq = State.loadSeq) {
