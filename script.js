@@ -3812,7 +3812,12 @@
           .eq('id', data.id)
           .select('id,sent_status,sent_at,error_message,idempotency_key')
           .single();
-        if (refreshed.error) throw refreshed.error;
+        if (refreshed.error) {
+          if (refreshed.error.code === 'PGRST116') {
+            throw new Error('ไม่สามารถปรับปรุงคิวอีเมลเดิมได้ รายการอาจถูกเปลี่ยนแปลงหรือคุณไม่มีสิทธิ์แก้ไข กรุณารีเฟรชและติดต่อผู้สร้างรายการหรือผู้ดูแลระบบ');
+          }
+          throw refreshed.error;
+        }
         data = refreshed.data;
       }
     }

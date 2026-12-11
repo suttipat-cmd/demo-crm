@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.10.2",
   "scripts": {
-    "test": "node tests/static-check.mjs && node tests/shared-utils-check.mjs && node tests/edge-reminder-check.mjs",
+    "test": "node tests/static-check.mjs && node tests/shared-utils-check.mjs && node tests/edge-reminder-check.mjs && node tests/user-email-queue-check.mjs && node tests/user-role-check.mjs",
     "check": "node --check script.js && node --check shared-utils.js && node --check vendor-loader.js && npm test"
   }
 }
