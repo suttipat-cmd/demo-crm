@@ -4504,3 +4504,51 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
   .demo-list-toolbar { align-items: flex-start; }
 }
 @media print { .festive-welcome { display: none; } }
+
+/* Christmas artwork is decorative; controls retain their text and semantics. */
+.top-nav-link span, .mobile-nav-link span { font-size: 0; }
+.top-nav-link span::before, .mobile-nav-link span::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; mask: var(--nav-icon) center / contain no-repeat; -webkit-mask: var(--nav-icon) center / contain no-repeat; }
+.top-nav-link[href="#dashboard"], .mobile-nav-link[href="#dashboard"] { --nav-icon: url('./assets/christmas-assets/icons/nav-dashboard.svg'); }
+.top-nav-link[href="#demos"], .mobile-nav-link[href="#demos"] { --nav-icon: url('./assets/christmas-assets/icons/nav-demos.svg'); }
+.top-nav-link[href="#demos/new"], .mobile-nav-link[href="#demos/new"] { --nav-icon: url('./assets/christmas-assets/icons/nav-create.svg'); }
+.top-nav-link[href="#reports"], .mobile-nav-link[href="#reports"] { --nav-icon: url('./assets/christmas-assets/icons/nav-reports.svg'); }
+.top-nav-link[href="#admin"] { --nav-icon: url('./assets/christmas-assets/icons/nav-settings.svg'); }
+.mobile-nav-link[href="#admin"] { --nav-icon: url('./assets/christmas-assets/icons/nav-more.svg'); }
+.notification-button > span:first-child { font-size: 0; }
+.notification-button > span:first-child::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; mask: url('./assets/christmas-assets/icons/info-notification.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/info-notification.svg') center / contain no-repeat; }
+.logout-button { font-size: 0; }
+.logout-button::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; mask: url('./assets/christmas-assets/icons/info-logout.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/info-logout.svg') center / contain no-repeat; }
+.festive-illustration { flex: 0 0 auto; width: clamp(150px, 18vw, 245px); max-height: 125px; object-fit: contain; position: relative; z-index: 1; pointer-events: none; }
+.festive-welcome { background-image: linear-gradient(115deg, #103e30 0%, #1c6147 72%, #387452 100%); }
+.auth-hero { background-image: linear-gradient(150deg, rgba(16,59,46,.95), rgba(34,99,72,.86)), url('./assets/christmas-assets/illustrations/login-festive.svg'); background-size: cover, min(58%, 420px); background-position: center, right bottom; background-repeat: no-repeat; }
+.empty:not(.compact-empty)::before { content: ''; display: block; width: 96px; height: 96px; margin: 0 auto 8px; border: 0; background: url('./assets/christmas-assets/illustrations/empty-no-data.svg') center / contain no-repeat; }
+.notification-list .empty::before { content: ''; display: block; width: 84px; height: 84px; margin: 0 auto 8px; background: url('./assets/christmas-assets/illustrations/empty-no-notifications.svg') center / contain no-repeat; }
+.calendar-shell > .empty::before { background-image: url('./assets/christmas-assets/illustrations/empty-no-calendar-events.svg'); }
+.report-board > .empty::before, .demo-ag-grid + .empty::before { background-image: url('./assets/christmas-assets/illustrations/empty-no-results.svg'); }
+.today-work-card::before { content: ''; width: 64px; height: 40px; background: url('./assets/christmas-assets/decorations/decoration-stars.svg') center / contain no-repeat; }
+.festive-welcome::after { background: url('./assets/christmas-assets/decorations/decoration-pine-corner.svg') center / contain no-repeat; opacity: .32; }
+.page-title h1::after { content: ''; display: inline-block; width: 14px; height: 14px; margin-left: 8px; vertical-align: middle; background: url('./assets/christmas-assets/decorations/decoration-snowflake.svg') center / contain no-repeat; }
+[data-action="reload"]::before, [data-action="report-export"]::before, [data-action="company-report-export"]::before, [data-action="email-preview"]::before, [data-action="print"]::before, [data-action="demo-delete"]::before, [data-action="demo-close"]::before, [data-action="copy"]::before, [data-action="account-add"]::before, [data-action="log-edit"]::before, [data-action="log-delete"]::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; background: currentColor; mask: var(--action-icon) center / contain no-repeat; -webkit-mask: var(--action-icon) center / contain no-repeat; }
+[data-action="reload"] { --action-icon: url('./assets/christmas-assets/icons/action-refresh.svg'); }
+[data-action="report-export"], [data-action="company-report-export"] { --action-icon: url('./assets/christmas-assets/icons/action-export.svg'); }
+[data-action="email-preview"] { --action-icon: url('./assets/christmas-assets/icons/action-email.svg'); }
+[data-action="print"] { --action-icon: url('./assets/christmas-assets/icons/action-print.svg'); }
+[data-action="demo-delete"], [data-action="log-delete"] { --action-icon: url('./assets/christmas-assets/icons/action-delete.svg'); }
+[data-action="demo-close"] { --action-icon: url('./assets/christmas-assets/icons/action-close-round.svg'); }
+[data-action="copy"] { --action-icon: url('./assets/christmas-assets/icons/action-copy.svg'); }
+[data-action="account-add"] { --action-icon: url('./assets/christmas-assets/icons/action-add.svg'); }
+[data-action="log-edit"] { --action-icon: url('./assets/christmas-assets/icons/action-edit.svg'); }
+.ag-grid-actions a::before, .topbar a.btn[href^="#demos/edit/"]::before, .topbar a.btn[href^="#demos/new/renew/"]::before, .view-toggle button::before, .calendar-actions button:not(:nth-child(2))::before, .pagination-buttons button:first-child::before, .pagination-buttons button:last-child::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; background: currentColor; mask: var(--action-icon) center / contain no-repeat; -webkit-mask: var(--action-icon) center / contain no-repeat; }
+.ag-grid-actions a[href^="#demos/"] { --action-icon: url('./assets/christmas-assets/icons/action-view.svg'); }
+.ag-grid-actions a[href^="#demos/edit/"], .topbar a.btn[href^="#demos/edit/"] { --action-icon: url('./assets/christmas-assets/icons/action-edit.svg'); }
+.ag-grid-actions a[href^="#demos/new/renew/"], .topbar a.btn[href^="#demos/new/renew/"] { --action-icon: url('./assets/christmas-assets/icons/action-renew.svg'); }
+.view-toggle [data-view="table"] { --action-icon: url('./assets/christmas-assets/icons/info-table.svg'); }
+.view-toggle [data-view="calendar"] { --action-icon: url('./assets/christmas-assets/icons/info-calendar.svg'); }
+.calendar-actions button:first-child, .pagination-buttons button:first-child { --action-icon: url('./assets/christmas-assets/icons/action-chevron-left.svg'); }
+.calendar-actions button:last-child, .pagination-buttons button:last-child { --action-icon: url('./assets/christmas-assets/icons/action-chevron-right.svg'); }
+.icon-button.back-button { font-size: 0; }
+.icon-button.back-button::before { content: ''; width: 20px; height: 20px; display: block; background: currentColor; mask: url('./assets/christmas-assets/icons/action-back.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/action-back.svg') center / contain no-repeat; }
+.field.search-field label::before { content: ''; display: inline-block; width: 15px; height: 15px; margin-right: 5px; vertical-align: -2px; background: currentColor; mask: url('./assets/christmas-assets/icons/action-search.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/action-search.svg') center / contain no-repeat; }
+@media (max-width: 760px) { .festive-illustration { width: 100px; max-height: 90px; } }
+@media (max-width: 360px) { .festive-illustration { width: 70px; } }
+@media print { .festive-illustration, .page-title h1::after, .today-work-card::before { display: none; } }
