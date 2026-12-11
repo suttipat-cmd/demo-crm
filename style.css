@@ -4552,3 +4552,39 @@ body { background: radial-gradient(circle at 92% 0%, #f5e9de 0, transparent 27re
 @media (max-width: 760px) { .festive-illustration { width: 100px; max-height: 90px; } }
 @media (max-width: 360px) { .festive-illustration { width: 70px; } }
 @media print { .festive-illustration, .page-title h1::after, .today-work-card::before { display: none; } }
+
+/* Keep the seasonal styling readable across table, login and mobile views. */
+.horizontal-scroll-hint { margin: 8px 2px; color: #4f6d5c; font-size: 12px; }
+.calendar-scroll-hint { display: none; }
+.table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.table-wrap table { min-width: max-content; }
+.compact-table table { min-width: 0; }
+.demo-ag-grid .ag-body-horizontal-scroll { min-height: 16px; }
+.demo-ag-grid .ag-cell { min-width: 0; }
+.login-card-hero { background: linear-gradient(135deg, #103d30, #317253); }
+.login-lock { background: #17634e; box-shadow: 0 12px 24px rgba(23,99,78,.22); }
+.login-title h1 { color: #174534; }
+.auth-hero { background-image: linear-gradient(150deg, rgba(16,59,46,.78), rgba(34,99,72,.50)), url('./assets/christmas-assets/illustrations/login-festive.svg'); }
+.auth-hero-overlay { background: linear-gradient(180deg, transparent 0 55%, rgba(10,45,32,.20) 100%); }
+.auth-hero h1 span { color: #f2d9a0; }
+.report-module-tags span { color: #175840; background: #e9f3e9; }
+.round-history-item.current-round .timeline-dot { background: #17634e; box-shadow: 0 0 0 4px rgba(23,99,78,.14); }
+.round-history-item.current-round .round-card { border-color: #bed8c3; background: linear-gradient(180deg, #f1f8ef, #fffefa); }
+.bar-fill { background: linear-gradient(90deg, #1c6a4f, #79ad82); }
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: #17634e; }
+.notification-icon { font-size: 0; }
+.notification-icon::before { content: ''; display: block; width: 20px; height: 20px; background: currentColor; mask: url('./assets/christmas-assets/icons/info-calendar.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/info-calendar.svg') center / contain no-repeat; }
+.notification-item.expired .notification-icon::before { mask-image: url('./assets/christmas-assets/icons/status-warning.svg'); -webkit-mask-image: url('./assets/christmas-assets/icons/status-warning.svg'); }
+.notification-item.email .notification-icon::before { mask-image: url('./assets/christmas-assets/icons/action-email.svg'); -webkit-mask-image: url('./assets/christmas-assets/icons/action-email.svg'); }
+.login-field .input-with-icon > span { font-size: 0; }
+.login-field .input-with-icon > span::before { content: ''; display: block; width: 18px; height: 18px; background: currentColor; mask: url('./assets/christmas-assets/icons/action-email.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/action-email.svg') center / contain no-repeat; }
+.login-field:has(#login-password) .input-with-icon > span::before { mask-image: url('./assets/christmas-assets/icons/info-account.svg'); -webkit-mask-image: url('./assets/christmas-assets/icons/info-account.svg'); }
+.input-icon-button { font-size: 0; }
+.input-icon-button::before { content: ''; display: block; width: 18px; height: 18px; background: currentColor; mask: url('./assets/christmas-assets/icons/action-eye.svg') center / contain no-repeat; -webkit-mask: url('./assets/christmas-assets/icons/action-eye.svg') center / contain no-repeat; }
+#login-password[type="text"] + .input-icon-button::before { mask-image: url('./assets/christmas-assets/icons/action-eye-off.svg'); -webkit-mask-image: url('./assets/christmas-assets/icons/action-eye-off.svg'); }
+@media (max-width: 760px) {
+  .page-title h1::after { display: none; }
+  .calendar-scroll-hint { display: block; }
+  .table-wrap table { min-width: 720px; }
+  .compact-table table { min-width: 0; }
+}

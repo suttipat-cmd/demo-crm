@@ -5,7 +5,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.10.1';
+  const APP_VERSION = '1.10.2';
   const APP_CONFIG = {
     SUPABASE_URL: 'https://hacmassihdqlgkmwoivs.supabase.co',
     SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhY21hc3NpaGRxbGdrbXdvaXZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxMjk1ODgsImV4cCI6MjA5NDcwNTU4OH0.TgkJCHaRndMDZY2SANXCjFLdMkHUd_bxJOb0K9Znpa8',
@@ -2071,6 +2071,7 @@
             <button class="btn small ghost" type="button" data-action="calendar-month" data-month="${escapeAttr(shiftMonthKey(monthKey, 1))}">ถัดไป</button>
           </div>
         </div>
+        <p class="horizontal-scroll-hint calendar-scroll-hint">เลื่อนปฏิทินซ้าย–ขวาเพื่อดูทุกวัน</p>
         <div class="calendar-scroll" tabindex="0" aria-label="ปฏิทิน Demo เลื่อนในแนวนอนได้">
           <div class="calendar-weekdays">
             ${weekdays.map((day) => `<span>${day}</span>`).join('')}
@@ -2118,7 +2119,7 @@
       <div class="ag-grid-toolbar">
         <div>
           <strong>${rows.length.toLocaleString('th-TH')} รายการ</strong>
-          <span class="muted small-text"></span>
+          <span class="muted small-text">เลื่อนตารางซ้าย–ขวาเพื่อดูข้อมูลและคำสั่งทั้งหมด</span>
         </div>
       </div>
       <div id="demo-ag-grid" class="demo-ag-grid" data-ag-grid="demo-list" aria-label="ตารางรายการเดโม"></div>
@@ -2148,7 +2149,9 @@
     const gridOptions = buildDemoGridOptions(State.demoGridRows || []);
     State.demoGridApi = window.agGrid.createGrid(gridEl, gridOptions);
     if (State.demoGridColumnState?.length && State.demoGridApi.applyColumnState) {
-      State.demoGridApi.applyColumnState({ state: State.demoGridColumnState, applyOrder: true });
+      State.demoGridApi.applyColumnState({ state: State.demoGridColumnState.map((column) => (
+        column.colId === 'companyName' || column.colId === 'actions' ? { ...column, pinned: null } : column
+      )), applyOrder: true });
     }
     if (State.demoGridFilterModel && State.demoGridApi.setFilterModel) {
       State.demoGridApi.setFilterModel(State.demoGridFilterModel);
@@ -2205,7 +2208,6 @@
       {
         headerName: 'ชื่อบริษัท',
         field: 'companyName',
-        pinned: 'left',
         minWidth: 240,
         filter: 'agTextColumnFilter',
         cellRenderer: (params) => renderGridCompanyCell(params.data)
@@ -2297,11 +2299,10 @@
       {
         headerName: 'จัดการ',
         field: 'actions',
-        pinned: 'right',
         sortable: false,
         filter: false,
         resizable: false,
-        minWidth: 330,
+        minWidth: 460,
         cellRenderer: (params) => renderGridActionCell(params.data?.sourceRow)
       }
     ];
@@ -2917,6 +2918,7 @@
       <div class="config-warning">
         การสร้างผู้ใช้และตั้งรหัสผ่านต้องทำใน Supabase Dashboard หรือ backend ที่เก็บ service_role ได้เท่านั้น
       </div>
+      <p class="horizontal-scroll-hint">เลื่อนตารางซ้าย–ขวาเพื่อดูข้อมูลและปุ่มบันทึก</p>
       <div class="table-wrap">
         <table>
           <thead>
